@@ -39,6 +39,14 @@ export default class CinemaTicketService extends TicketService {
 
         const seatReservationSystem = new SeatReservationService()
         seatReservationSystem.reserveSeat(accountId, totalReservedSeats)
+
+        console.log(totalAmount, totalReservedSeats)
+
+        return {
+            accountId,
+            totalAmount,
+            totalReservedSeats
+        };
     }
 
     #validateAccountId(accountId){
@@ -96,10 +104,12 @@ export default class CinemaTicketService extends TicketService {
     }
 
     #calculateTotalAmount(count){
-        return (count.ADULT * TICKET_RATES.ADULT) + (count.CHILD * TICKET_RATES.CHILD) + (count.INFANT + TICKET_RATES.INFANT)
+        return (count.ADULT * TICKET_RATES.ADULT) + (count.CHILD * TICKET_RATES.CHILD) + (count.INFANT * TICKET_RATES.INFANT)
     }
 
     #calculateTotalSeats(count){
         return count.ADULT + count.CHILD
     }
 }
+
+
