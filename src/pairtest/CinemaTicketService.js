@@ -40,8 +40,6 @@ export default class CinemaTicketService extends TicketService {
         const seatReservationSystem = new SeatReservationService()
         seatReservationSystem.reserveSeat(accountId, totalReservedSeats)
 
-        console.log(totalAmount, totalReservedSeats)
-
         return {
             accountId,
             totalAmount,
